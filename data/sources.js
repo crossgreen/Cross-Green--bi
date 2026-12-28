@@ -771,6 +771,69 @@ window.CG_SOURCES={
   },
   {
    "type": "rule",
+   "id": "tw-tm",
+   "name": "商標：先在台灣註冊",
+   "source": "https://www.tipo.gov.tw/tw/trademarks/589.html",
+   "verified": "2026-12-27",
+   "by": "經濟部智慧財產局「商標規費清單（113 年 5 月 1 日起生效）」；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 2.1.49（企業可以自行電子申請，https://www.tipo.gov.tw/tw/trademarks/568-7735.html）",
+   "note": "申請費每類 3,000 元（每類 20 個商品以內，超過每個加 200 元）；電子申請每件減 300 元，商品全部用系統參考名稱每類再減 300 元；註冊費每類 2,500 元"
+  },
+  {
+   "type": "rule",
+   "id": "jp-tm",
+   "name": "商標：先在日本註冊",
+   "source": "https://www.jpo.go.jp/system/process/tesuryo/hyou.html",
+   "verified": "2026-12-27",
+   "by": "日本特許廳「産業財産権関係料金一覧」；特許廳 FAQ「How to apply」（在日本沒有住所的人不能直接送件，要透過在日本的代理人，https://www.jpo.go.jp/e/faq/yokuaru/apply.html）；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 7.10（我國不是馬德里國際註冊的締約國，https://www.tipo.gov.tw/tw/trademarks/568-7566.html）",
+   "note": "出願料 3,400 円＋類別數×8,600 円；登録料類別數×32,900 円（10 年，分兩期繳每期 17,200 円）；台幣用海關報關匯率換算"
+  },
+  {
+   "type": "rule",
+   "id": "kr-tm",
+   "name": "商標：先在韓國註冊",
+   "source": "https://www.kipo.go.kr/en/HtmlApp?c=93006&catmenu=ek04_04_01",
+   "verified": "2026-12-27",
+   "by": "韓國智慧財產處（KIPO）「Fees and Payments」（2023-08-01 起適用；在韓國沒有住所或營業所，要指定代理人辦理申請手續）；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 7.10（我國不是馬德里國際註冊的締約國，https://www.tipo.gov.tw/tw/trademarks/568-7566.html）",
+   "note": "線上申請每類 52,000 韓圜（紙本 62,000；每類超過 10 個商品，每個加 2,000）；註冊費一次繳每類 201,000 韓圜"
+  },
+  {
+   "type": "rule",
+   "id": "cn-tm",
+   "name": "商標：先在中國註冊",
+   "source": "https://sbj.cnipa.gov.cn/yyzn/2026/0910/53800.html",
+   "verified": "2026-12-27",
+   "by": "國家知識產權局商標局「商标业务缴费指南」（发改价格〔2019〕914 号等）；中國商標網「商标注册申请常见问题指南」第 12、13 題（在大陸沒有營業所的台灣企業要委託商標代理機構；台灣居民要委託，持有效期一年以上的台胞證或居住證可以自行辦理，https://sbj.cnipa.gov.cn/shqzn/2026/0830/53547.html）；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 7.10（我國不是馬德里國際註冊的締約國，https://www.tipo.gov.tw/tw/trademarks/568-7566.html）",
+   "note": "受理商標註冊費網上申請每類 270 元、紙本 300 元（每類 10 個商品以內，超過每個加 27／30 元）"
+  },
+  {
+   "type": "rule",
+   "id": "sg-tm",
+   "name": "商標：先在新加坡註冊",
+   "source": "https://www.ipos.gov.sg/about-ip/trade-marks/forms-and-fees/",
+   "verified": "2026-12-27",
+   "by": "新加坡智慧財產局（IPOS）「Forms and Fees」表格 TM4；IPOS「How to Register Trade Marks」（回覆審查意見時要提供新加坡的送達地址，https://www.ipos.gov.sg/about-ip/trade-marks/how-to-register/）；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 7.10（我國不是馬德里國際註冊的締約國，https://www.tipo.gov.tw/tw/trademarks/568-7566.html）",
+   "note": "TM4 每類 S$280（商品全部用 IPOS 分類資料庫的寫法）或 S$410"
+  },
+  {
+   "type": "rule",
+   "id": "eu-tm",
+   "name": "商標：先在歐盟註冊",
+   "source": "https://www.euipo.europa.eu/en/trade-marks/before-applying/fees-payments",
+   "verified": "2026-12-27",
+   "by": "歐盟智慧財產局（EUIPO）「Fees and payments」；EUIPO FAQ「Representation before the Office」（https://www.euipo.europa.eu/en/help-centre/tm/faq-representation-before-the-office）；智慧局商標 FAQ 7.7（EUIPO 有 27 個成員國，註冊後各成員國都受保護，https://www.tipo.gov.tw/tw/trademarks/568-7569.html）；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 7.10（我國不是馬德里國際註冊的締約國，https://www.tipo.gov.tw/tw/trademarks/568-7566.html）",
+   "note": "線上申請 €850（1 類）、第 2 類 €50、第 3 類起每類 €150，保護 10 年；歐洲經濟區以外的申請人，申請後的程序要委託代理人"
+  },
+  {
+   "type": "rule",
+   "id": "us-tm",
+   "name": "商標：先在美國註冊",
+   "source": "https://www.uspto.gov/trademarks/trademark-fee-information",
+   "verified": "2026-12-27",
+   "by": "美國專利商標局（USPTO）「Trademark fee information」；USPTO 外國申請人要委託美國律師的規定（37 C.F.R. §2.11，2019-08-03 起，https://www.uspto.gov/trademarks/laws/trademark-rule-requires-foreign-applicants-and-registrants-have-us）；智慧局商標常見問題（商標權採屬地保護，https://www.tipo.gov.tw/tw/tipo1/814-1211.html）；智慧局商標 FAQ 7.10（我國不是馬德里國際註冊的締約國，https://www.tipo.gov.tw/tw/trademarks/568-7566.html）",
+   "note": "每類 $350；沒有照官方商品清單、用自由文字寫，每類加 $200；資料不足每類加 $100"
+  },
+  {
+   "type": "rule",
    "id": "sg-gst",
    "name": "進口商品服務稅（GST 9%）",
    "source": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses",
