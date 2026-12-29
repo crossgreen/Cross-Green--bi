@@ -76,6 +76,8 @@ section.step{display:none;padding:26px 0 40px}section.step.on{display:block}
 .prod .meta{font-size:13.5px;color:var(--mute);grid-column:1}
 .prod .num{text-align:right;grid-row:1/3;grid-column:2;align-self:center}
 .prod .num b{display:block;font-size:18px}
+.prod>.pmini{display:none}.prod.mini>.pmini{display:grid}.prod.mini>:not(.pmini){display:none}
+.pmini .pme{grid-column:2;grid-row:1/3;align-self:center;font-weight:700;font-size:14.5px;color:var(--g2);white-space:nowrap}.pmini:hover .pme{text-decoration:underline}
 .neg{color:var(--red)}
 .detail{padding:0 16px 16px;border-top:1px dashed var(--line)}
 .bars{display:grid;gap:6px;margin:12px 0}
@@ -115,7 +117,10 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--g);min-h
 @media(max-width:560px){.ud{grid-template-columns:minmax(0,1fr)}}
 .chk .tick{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:36px}
 .chk .tick input{width:22px;height:22px;min-height:0}
+details.fold.rkm{margin-top:2px}details.fold.rkm>summary{min-height:40px;font-size:14px}
+.rkm>.rk{margin-top:2px}.rks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 2px}.rks:empty{display:none}.rks .src.rep{margin-left:0}
 .labels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.labels>details.lmore{grid-column:1/-1}.todo .tdd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}.ship .shl{margin:8px 0 0;font-size:14.5px;line-height:1.75}details.lmore>.labels{margin-top:6px}
 .lab{border-top:5px solid var(--g)}.lab.on{border:2.5px solid var(--g);border-top-width:5px;background:var(--grnbg)}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0}.kv b{text-align:right}
 pre.copy{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px 16px;font:15px/1.7 "Noto Sans TC","Hiragino Sans",Manrope,sans-serif;margin:8px 0 0}
@@ -394,7 +399,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 .cmpn{background:var(--soft);border-radius:10px;padding:8px 12px;margin:0 0 10px}
 .cmpl{display:grid;gap:6px}
 .cmpr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:58px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:500}
-.cmpr.on{border-left:5px solid var(--g);padding-left:10px}.prod{scroll-margin-top:120px}
+.cmpr.on{border-color:var(--g);background:var(--soft)}details.fold.cmpm{margin-top:6px}.prod{scroll-margin-top:120px}
 .cmpr small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.cmpr .cn{min-width:0}.cmpr .cv{margin-left:auto;text-align:right;white-space:nowrap}.cmpr .cv b{font-size:18px;font-variant-numeric:tabular-nums}
 /* 標章卡片 */
 .lab{display:flex;flex-direction:column;gap:8px}.lab h3,.lab p{margin:0}.lab>button{margin-top:auto}
@@ -666,7 +671,6 @@ details.sec>summary{padding:16px 20px}
 
 <section class="step" id="s2">
   <h2>第 2 步：看哪些商品真的賺錢</h2>
-  <div class="io">輸入：第 1 步填的商品 → 輸出：全店一個月賺多少、每個商品每件賺多少和成本組成、賣到哪裡最賺，還可以試算調整售價、廣告費或運費會差多少。</div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="grid kpis" id="kpis"></div>
@@ -686,11 +690,11 @@ details.sec>summary{padding:16px 20px}
     </div>
   </details>
 
-  <div class="hd"><h3>每個商品賺多少</h3><span class="small mute">要改數字，按「改資料」回第 1 步</span></div>
+  <div class="hd"><h3>每個商品賺多少</h3></div>
   <div class="plist" id="pres"></div>
   <div class="card cmp" id="cmp" hidden>
     <div class="hd"><h3>賣到哪裡每件賺最多</h3><select id="cmpSel" aria-label="選擇要比較的商品"></select></div>
-    <p class="small mute" style="margin:4px 0 10px">台灣通路和六個國外市場放在一起排名。點一列就會切到那個市場，帶你看這個商品在那裡賺多少。</p>
+    <p class="small mute" style="margin:4px 0 10px">台灣通路和六個國外市場一起排名，點一列就切到那個市場。</p>
     <div id="cmpOut"></div>
   </div>
 
@@ -707,10 +711,9 @@ details.sec>summary{padding:16px 20px}
 
 <section class="step" id="s3">
   <h2>第 3 步：<span data-only="tw">檢查在台灣賣合不合法</span><span data-only="ex">檢查能不能合法賣到國外</span></h2>
-  <div class="io">輸入：要賣的商品<span data-only="ex">＋目標國家</span> → 輸出：紅黃綠燈清單，告訴你哪裡有問題、怎麼改。</div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
-  <p class="mute">紅燈＝不改不能賣，黃燈＝要補文件或改標籤，綠燈＝沒問題。處理好的項目可以打勾，符合的項數會跟著更新。</p>
+  <p class="mute">紅燈＝不改不能賣，黃燈＝要補文件或改標籤，綠燈＝沒問題。</p>
   <label class="f" for="prodSel" style="margin-top:16px"><span data-only="tw">要檢查的商品</span><span data-only="ex">要賣到國外的商品</span></label>
   <select id="prodSel"></select>
   <div data-only="ex"><label class="f" style="margin-top:16px">想賣去哪個國家？</label>
@@ -724,7 +727,6 @@ details.sec>summary{padding:16px 20px}
 
 <section class="step" id="s4">
   <h2>第 4 步：看能申請哪些認證標章</h2>
-  <div class="io"><span data-only="tw">輸入：第 3 步選的商品 → 輸出：適合的台灣本土標章與其他認證、可以申請的補助、還缺什麼文件、一封詢問信草稿。</span><span data-only="ex">輸入：第 3 步選的商品＋目標國家 → 輸出：適合的綠標與其他認證（品質、社會責任、清真等）、還缺什麼文件、一封可以直接寄的英文詢問信草稿。</span></div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
@@ -741,7 +743,6 @@ details.sec>summary{padding:16px 20px}
 
 <section class="step" id="s5">
   <h2>第 5 步：<span data-only="tw">選通路、算運費和售價</span><span data-only="ex">算運費和建議售價</span></h2>
-  <div class="io"><span data-only="tw">輸入：商品和出貨數量 → 輸出：各種通路每件賺多少、國內寄法比較和建議售價。</span><span data-only="ex">輸入：商品＋目標國家＋出貨數量 → 輸出：HS 稅則號列和關稅、各種寄法的每件運費和碳排，以及建議售價。</span></div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx5"></div>
@@ -751,15 +752,17 @@ details.sec>summary{padding:16px 20px}
     <div id="chOut" style="margin-top:12px"></div>
   </div></details>
   <details class="sec" id="fShip" open><summary><h3>怎麼寄最划算？各種寄法比一比</h3><span class="sv" id="shipSum"></span></summary><div class="in">
-    <p class="mute">一件一件寄給買家時，每件要多少錢。<span data-only="tw">用第 1 步的重量和郵局、宅配的公開資費計算。</span><span data-only="ex">用第 1 步的重量和郵局公開資費計算，再加上關稅和進口稅。</span></p>
+    <p class="mute">一件一件寄給買家時，每件要多少錢（用第 1 步的重量和公開資費計算）。</p>
     <div id="boxW" hidden style="margin-bottom:10px"><label class="f" for="boxSel">黑貓的箱子大小（長＋寬＋高）</label><select id="boxSel"><option value="60">60 公分以內</option><option value="90">61–90 公分</option><option value="120">91–120 公分</option><option value="150">121–150 公分</option></select></div>
     <div class="row" style="justify-content:space-between"><label class="f" for="qty">要寄幾件？</label><b id="qtyV" style="font-size:20px"></b></div>
     <input type="range" id="qty" min="10" max="3000" step="10" value="500">
     <div id="hsBox" data-only="ex" class="card" style="margin:12px 0;background:var(--bg)"></div>
     <div class="ships" id="ships"></div>
+    <details class="how" id="shipNote"><summary>運費<span data-only="ex">和稅</span>怎麼算的？</summary>
     <p class="small mute" id="shipHow" style="margin-top:12px"></p>
     <p class="small mute" id="shipTax" style="margin-top:12px"></p>
     <p class="small mute"><span data-only="tw">這是一般人寄件的公開價，簽約價請問物流商。</span><span data-only="ex">海運加海外倉沒有公開價格，請向物流商詢價。</span>拿到報價後，填到第 1 步的「運費」欄，就會用你的報價計算。</p>
+    </details>
   </div></details>
   <details class="sec" id="fPrice" open><summary><h3>定價建議：<span data-only="tw">網路賣場要訂多少？</span><span data-only="ex">賣到<span class="ctyN"></span>要訂多少？</span></h3><span class="sv" id="priceSum"></span></summary><div class="in">
     <p class="mute small">把生產成本、包材、<span data-only="tw">運費、</span><span data-only="ex">國際運費、關稅、</span>平台抽成、廣告和退貨都算進去，反推要達到目標毛利的最低售價。</p>
@@ -775,7 +778,6 @@ details.sec>summary{padding:16px 20px}
 
 <section class="step" id="s6">
   <h2>第 6 步：寫上架文案</h2>
-  <div class="io">輸入：商品特色<span data-only="ex">和目標國家</span> → 輸出：<span data-only="ex">當地語言的</span>商品標題和賣點，並檢查有沒有容易出問題的環保用語。</div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx6"></div>
@@ -802,24 +804,23 @@ details.sec>summary{padding:16px 20px}
 
 <section class="step" id="s7">
   <h2>第 7 步：<span data-only="tw">上架</span><span data-only="ex">出口</span>待辦清單和體檢報告</h2>
-  <div class="io">把前面每一步的結果整理成待辦清單，並匯出 PDF 體檢報告或 Excel，可以直接拿給老闆或顧問看。</div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx7"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>匯出體檢報告</h3>
+    <p class="mute small">包含毛利、法規紅黃綠燈和官方來源、推薦<span data-only="tw">標章</span><span data-only="ex">認證</span>、運費、定價、重要日期、待辦清單和上架文案，可以直接拿給老闆或顧問看。</p>
+    <div class="row"><button class="pri" id="pdfBtn">匯出 PDF 體檢報告</button><button id="xlsBtn">匯出 Excel</button><button id="copyAll">複製文字摘要</button></div>
+    <p class="small" id="expMsg"></p>
+  </div>
   <details class="sec" id="fTodo" open><summary><h3><span data-only="tw">上架</span><span data-only="ex">出口</span>待辦清單</h3><span class="sv" id="todoHead"></span></summary><div class="in">
-    <p class="mute small">把第 3 步的紅黃燈、第 4 步選的認證文件、物流和上架工作整理成一張路線圖。打勾的項目會自動儲存，第 3、4 步的勾選也會同步。</p>
+    <p class="mute small">打勾會自動儲存，和第 3、4 步的勾選同步。</p>
     <div id="todo"></div>
   </div></details>
   <details class="sec" id="fDates" open><summary><h3>接下來的重要日期</h3><span class="sv" id="datesHead"></span></summary><div class="in">
-    <p class="mute small">已經公布、但還沒生效的新規定。只列第 3 步規定裡寫到、這個網站查證過的日期；法規可能再修改，出貨前請點官方來源確認。</p>
+    <p class="mute small">已經公布、還沒生效的新規定（只列這個網站查證過的）。出貨前請點官方來源確認。</p>
     <div id="dates"></div>
   </div></details>
-  </div>
-  <div class="card" style="margin-top:22px">
-    <h3>匯出體檢報告</h3>
-    <p class="mute small">PDF 報告包含全店毛利、<span data-only="tw">台灣法規紅黃綠燈與官方來源、推薦標章、運費、定價建議、通路比較、接下來的重要日期、上架待辦清單</span><span data-only="ex">6 個市場的合規項目、紅黃綠燈與官方來源、推薦認證、運費、定價建議、接下來的重要日期、出口待辦清單</span>和上架文案，可以直接拿給老闆或顧問看。</p>
-    <div class="row"><button class="pri" id="pdfBtn">匯出 PDF 體檢報告</button><button id="xlsBtn">匯出 Excel</button><button id="copyAll">複製文字摘要</button></div>
-    <p class="small" id="expMsg"></p>
   </div>
   <div class="nav2"><button data-go="6">← 回第 6 步</button><span></span></div>
 </section>
@@ -1125,10 +1126,12 @@ function resHtml(raw){
   if(!ready(raw)) return need('先填商品名稱。再填售價和生產成本，就會算出每件賺多少。');
   const p=E(raw),c=p.cty;
   if(!p.ok) return need(`還差<b>${[p.hasPrice?'':'售價',p.hasCogs?'':'生產成本'].filter(Boolean).join('和')}</b>，填好就會算出每件賺多少。法規和標章不用等，第 3、4 步現在就能看。`);
-  const r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p),big=[...r.parts].sort((a,b)=>b[1]-a[1]);
-  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span>${p.qOk?`<span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span>`:''}<span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${(()=>{const m=minPrice(mkc(p)+p.pack+p.ship,p);return `<span class="small" style="width:100%">要有 ${S.tm}% 毛利，${c==='TW'?'國內售價':`賣到${CTY[c]}的售價（換算台幣）`}至少 <b>${m?'NT$'+m.toLocaleString():'—'}</b>${m?(m>p.price?`<span class="dn">（比現在高 NT$${(m-p.price).toLocaleString()}）</span>`:'<span class="up">（現在的售價已達標）</span>'):'<span class="dn">（抽成、廣告和退貨加起來太高，調價也達不到）</span>'}</span>`})()}
-  ${estNote(p)}
-  ${fold(`bars-${p.id}`,'看每件成本組成和資料來源',`<div class="bars">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>${howNote(p)}`)}
+  const r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p),big=[...r.parts].sort((a,b)=>b[1]-a[1]),
+    m=minPrice(mkc(p)+p.pack+p.ship,p),low=!m||m>p.price,M=(p.miss||[]).map(k=>missN(p,k)).filter(Boolean),
+    minL=`<span class="small" style="width:100%">要有 ${S.tm}% 毛利，${c==='TW'?'國內售價':`賣到${CTY[c]}的售價（換算台幣）`}至少 <b>${m?'NT$'+m.toLocaleString():'—'}</b>${m?(m>p.price?`<span class="dn">（比現在高 NT$${(m-p.price).toLocaleString()}）</span>`:'<span class="up">（現在的售價已達標）</span>'):'<span class="dn">（抽成、廣告和退貨加起來太高，調價也達不到）</span>'}</span>`,
+    tag=M.length?`<span class="small dn">還沒算進去 ${M.length} 項</span>`:p.from||p.qFrom?'<span class="small mute">沿用其他市場的數字</span>':'';
+  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span>${p.qOk?`<span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span>`:''}<span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${tag}${low?minL:''}
+  ${fold(`bars-${p.id}`,'看成本組成、最低售價和資料來源',`${low?'':minL}${estNote(p)}<div class="bars">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>${howNote(p)}`)}
   ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
 }
 const MISSN={pack:'包材',ad:'廣告費',ret:'退貨率',ship:'運費（填重量就會算）',duty:'關稅（在第 5 步選稅則號列）',die:'開模費（填一批做幾件）',twtax:'營業稅（填月銷量才知道要不要繳）'};
@@ -1181,10 +1184,15 @@ const labPh=(k,d)=>({mins:'例如 40',wage:`最低時薪 ${WAGE}`,die:'沒有就
 /* 輸入框裡的灰字：必填、可省略，或會自動用哪個公開費率 */
 const advPh=(k,d)=>({pack:consAny(d)?`加總 ${consSum(d)}`:'沒有就空白',ship:d.mode?`自動 ${Math.round(d.ship)}`:d.wOk?'請自己填':'先填重量',fee:`自動 ${platFee(d.cat,d.cty)}`,ad:'沒有就空白',ret:'沒有就空白',w:'例如 300',co2:'沒有就空白'})[k];
 const mainPh=(k,d)=>({price:d.pEst?`沿用${CTY[d.from]} ${d.pEst}`:'必填',cogs:'必填',qty:d.qEst?`沿用${CTY[d.qFrom]} ${d.qEst}`:'可之後再填'})[k];
+/* 第 1 步：商品多的時候只展開正在編輯的那一個，其他收成一行。S1E 記住使用者點開的商品，聚焦商品換了就改跟聚焦商品 */
+let S1E=null;
+const s1Open=()=>S1E&&S1E.sel===S.sel&&P(S1E.id)?S1E.id:P(S.sel)?S.sel:S.products[0]?.id;
+const miniHtml=raw=>{const p=ready(raw)?E(raw):null,r=p&&p.ok?calc(p,S.sc):null;return `<span class="nm">${esc(raw.name)||'還沒取名的商品'}</span><span class="meta">${r?`每件 ${nt(r.unit)}・毛利率 ${pct(r.margin)}`:'還沒填完'}</span><span class="pme">展開編輯</span>`};
 function cardHtml(p,i){
   const d=E(p),v=V(p),cn=CTY[S.cty],ingCat=p.cat==='食品'||p.cat==='保養品',
     advF=on=>ADV.filter(([k])=>CK.includes(k)===!!on).map(([k,l])=>`<div><label for="f-${p.id}-${k}">${MF.includes(k)?cn:''}${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(v[k]??'')}" placeholder="${esc(advPh(k,d))}"></div>`).join('');
-  return `<div class="prod" id="c-${p.id}">
+  return `<div class="prod${S.products.length>1&&p.id!==s1Open()?' mini':''}" id="c-${p.id}" tabindex="-1">
+  <button type="button" class="pmini" data-exp="${p.id}" aria-expanded="false">${miniHtml(p)}</button>
   <div class="erow">
    <div class="full"><label for="f-${p.id}-name">商品名稱</label><input id="f-${p.id}-name" data-k="name" data-id="${p.id}" value="${esc(p.name)}" placeholder="例如：竹纖維毛巾組"></div>
    <div class="full"><label for="f-${p.id}-cat">類別</label><select id="f-${p.id}-cat" data-k="cat" data-id="${p.id}">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
@@ -1224,8 +1232,10 @@ function renderCmp(){
   const raw=P(p.id),R=cmpRows(raw),sel=$('cmpSel');
   sel.hidden=L.length<2;if(document.activeElement!==sel)sel.innerHTML=L.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('');
   const px=Object.keys(CTY).map(c=>numOf(raw.mk?.[c]||{},'price')),same=px.every(v=>v!=null&&v===px[0]);
-  $('cmpOut').innerHTML=`${same?`<p class="small cmpn">七個市場現在都用同一個售價 NT$${px[0].toLocaleString()}（沿用之前填的），所以國外要多付運費和關稅就會比較不賺。點進各市場改成當地售價會更準。</p>`:''}<div class="cmpl">${R.map((x,i)=>`<button type="button" class="cmpr ${x.c===S.cty?'on':''}" data-cmp="${x.id}"><span class="cn"><b>${x.n}</b> ${x.s}${i===0&&x.unit>0?' <span class="pill p-grn">每件最賺</span>':''}<small>售價 NT$${Math.round(x.price).toLocaleString()}${x.from?`（沿用${CTY[x.from]}）`:''}・合規 ${x.grn}／${x.tot} 項${x.red?`・<span class="dn">紅燈 ${x.red} 項</span>`:''}${x.noShip?'・<span class="dn">運費未算</span>':''}${x.unk?'・<span class="dn">關稅未算</span>':''}</small></span><span class="cv"><b class="${x.unit<0?'neg':''}">${nt(x.unit)}</b><small>毛利 ${pct(x.margin)}</small></span></button>`).join('')}</div>
-  <p class="small mute" style="margin:10px 0 0">國外已扣國際運費、關稅與進口稅和平台抽成；填重量才會有運費。有紅燈的市場要先處理法規才能賣，那些費用還沒算進每件利潤。沒填售價的市場先沿用別的市場的售價。${scenActive()?'這裡不含下面情境試算的調整。':''}</p>`;
+  const cur=R.findIndex(x=>x.c===S.cty),V=R.map((x,i)=>i).filter(i=>i<3||i===cur),H=R.map((x,i)=>i).filter(i=>!(i<3||i===cur));
+  const row=(x,i)=>`<button type="button" class="cmpr ${x.c===S.cty?'on':''}" data-cmp="${x.id}"><span class="cn"><b>${x.n}</b> ${x.s}${i===0&&x.unit>0?' <span class="pill p-grn">每件最賺</span>':''}<small>售價 NT$${Math.round(x.price).toLocaleString()}${x.from?`（沿用${CTY[x.from]}）`:''}・合規 ${x.grn}／${x.tot} 項${x.red?`・<span class="dn">紅燈 ${x.red} 項</span>`:''}${x.noShip?'・<span class="dn">運費未算</span>':''}${x.unk?'・<span class="dn">關稅未算</span>':''}</small></span><span class="cv"><b class="${x.unit<0?'neg':''}">${nt(x.unit)}</b><small>毛利 ${pct(x.margin)}</small></span></button>`,
+    note=`<p class="small mute" style="margin:10px 0 0">國外已扣國際運費、關稅與進口稅和平台抽成；填重量才會有運費。有紅燈的市場要先處理法規才能賣，那些費用還沒算進每件利潤。沒填售價的市場先沿用別的市場的售價。${scenActive()?'這裡不含下面情境試算的調整。':''}</p>`;
+  $('cmpOut').innerHTML=`${same?`<p class="small cmpn">七個市場現在都用同一個售價 NT$${px[0].toLocaleString()}（沿用之前填的），所以國外要多付運費和關稅就會比較不賺。點進各市場改成當地售價會更準。</p>`:''}<div class="cmpl">${V.map(i=>row(R[i],i)).join('')}</div>${H.length?fold('cmp-more',`看其他 ${H.length} 個`,`<div class="cmpl">${H.map(i=>row(R[i],i)).join('')}</div>${note}`,'fold cmpm'):note}`;
 }
 $('cmpSel').addEventListener('change',e=>{S.sel=e.target.value;S.label=null;renderCmp();save()});
 $('cmpOut').addEventListener('click',e=>{
@@ -1237,7 +1247,7 @@ $('cmpOut').addEventListener('click',e=>{
 });
 function renderS1(full){
   if(full) $('plist').innerHTML=S.products.map(cardHtml).join('');
-  else S.products.forEach(p=>{const r=$('r-'+p.id);if(r)r.innerHTML=resLine(p);const l=$('lab-'+p.id);if(l)l.innerHTML=labHtml(p)});
+  else S.products.forEach(p=>{const r=$('r-'+p.id);if(r)r.innerHTML=resLine(p);const m=document.querySelector(`#c-${p.id}>.pmini`);if(m)m.innerHTML=miniHtml(p);const l=$('lab-'+p.id);if(l)l.innerHTML=labHtml(p)});
   S.products.forEach(p=>{const c=$('c-'+p.id);if(c){const e=ready(p)&&isPoison(E(p));c.classList.toggle('poison',e)}});
   renderKpis();renderTwTax();renderCmp();
   $('impCty').textContent=CTY[S.cty];
@@ -1266,8 +1276,8 @@ function renderProfit(){
   renderKpis();renderTwTax();renderCmp();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ana]');if(!b)return;go(2);setTimeout(()=>$('pr-'+b.dataset.ana)?.scrollIntoView({block:'start'}),60)});
-document.addEventListener('click',e=>{if(!e.target.closest('[data-co2go]'))return;const p=curP();if(!p)return;OPEN.add('attr-'+p.id);go(1);setTimeout(()=>{const f=$(`f-${p.id}-co2`);if(f){f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}},60)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;go(1);setTimeout(()=>$('c-'+b.dataset.edit)?.scrollIntoView({block:'start'}),60)});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-co2go]'))return;const p=curP();if(!p)return;OPEN.add('attr-'+p.id);S1E={id:p.id,sel:S.sel};go(1);setTimeout(()=>{const f=$(`f-${p.id}-co2`);if(f){f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}},60)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;S1E={id:b.dataset.edit,sel:S.sel};go(1);setTimeout(()=>$('c-'+b.dataset.edit)?.scrollIntoView({block:'start'}),60)});
 const P=id=>S.products.find(p=>p.id===id);
 /* 寫入一個欄位：每個市場分開的欄位寫進現在選的市場 */
 function setF(p,k,v){
@@ -1297,7 +1307,8 @@ $('plist').addEventListener('click',e=>{
   dbDel(d.dataset.del);S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
   fixSel();renderS1(true);save();toast('已刪除');
 });
-$('addBtn').addEventListener('click',()=>{const b=blank();const last=S.products[S.products.length-1];if(last)b.cat=last.cat;S.products.push(b);renderS1(true);save();$(`f-${b.id}-name`).focus()});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;S1E={id:b.dataset.exp,sel:S.sel};document.querySelectorAll('#plist>.prod').forEach(c=>c.classList.toggle('mini',c.id!=='c-'+S1E.id));const c=$('c-'+S1E.id);if(c){c.scrollIntoView({block:'start'});c.focus({preventScroll:true})}});
+$('addBtn').addEventListener('click',()=>{const b=blank();const last=S.products[S.products.length-1];if(last)b.cat=last.cat;S.products.push(b);S1E={id:b.id,sel:S.sel};renderS1(true);save();$(`f-${b.id}-name`).focus()});
 let clr=0;$('clearBtn').addEventListener('click',()=>{
   if(!clr){clr=1;$('clearBtn').textContent='再按一次確認清空';setTimeout(()=>{clr=0;$('clearBtn').textContent='清空全部'},3000);return}
   clr=0;$('clearBtn').textContent='清空全部';S.products.forEach(p=>dbDel(p.id));S.products=[blank()];S.ok={};S.label=null;fixSel();renderS1(true);save();toast('已清空');
@@ -1652,7 +1663,8 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)}${TWM()?' 在台灣賣':` → ${CTY[S.cty]}`}</b>：已符合的項目</div><div class="row" style="margin:6px 0"><span class="big">${Ev.cnt.grn}</span><span class="mute">/ ${Ev.n} 項</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.cnt.grn/Ev.n*100}%"></i></div><p style="margin:0">${verdict}${Ev.n>Ev.cnt.grn?' 檢驗和登記的費用、時間沒有統一的公開行情，請直接向檢驗機構或代理人詢價。':''}</p>`;
-  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><dl class="rk"><dt>${r.lv==='grn'?'結果':'規定'}</dt><dd>${esc(r.desc)}</dd>${r.ex?`<dt>可以免</dt><dd>${esc(r.ex)}</dd>`:''}<dt class="rkf">${r.lv==='grn'?'提醒':'怎麼做'}</dt><dd>${esc(r.fix)}</dd></dl>${r.tpl?nutTpl(r):''}${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id,undefined,S.cty)}`:''}${repA(r)}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
+  /* 每條規定預設只看名稱和「怎麼做」；規定原文、可以免的情況、官方來源、查證日期和回報錯誤收在「看完整規定」裡 */
+  const item=r=>{const l=Ev.lv(r),g=r.lv==='grn',u=r.id!=='ing-none'&&srcOf(r,S.cty,p);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><dl class="rk"><dt${g?'':' class="rkf"'}>${g?'結果':'怎麼做'}</dt><dd>${esc(g?r.desc:r.fix)}</dd></dl>${fold(`rk-${p.id}-${r.id}`,g?`看提醒${u?'和官方來源':''}`:`看完整規定${u?'和官方來源':''}`,`<dl class="rk">${g?`<dt>提醒</dt><dd>${esc(r.fix)}</dd>`:`<dt>規定</dt><dd>${esc(r.desc)}</dd>${r.ex?`<dt>可以免</dt><dd>${esc(r.ex)}</dd>`:''}`}</dl><p class="rks">${u?`<a class="src" href="${u}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id,undefined,S.cty)}`:''}${repA(r)}</p>`,'fold rkm')}${r.tpl?nutTpl(r):''}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${g?'':`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`}</div></div>`};
   const bad=Ev.R.filter(r=>Ev.lv(r)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)),good=Ev.R.filter(r=>Ev.lv(r)==='grn');
   $('checks').innerHTML=(bad.length?bad.map(item).join(''):`<p style="margin:14px 0 0">沒有紅燈和黃燈，下面的項目都沒問題。</p>`)+(good.length?fold('grn',`綠燈 ${good.length} 項：目前沒問題（點開看）`,good.map(item).join(''),'fold chkg'):'');
 }
@@ -1808,19 +1820,21 @@ function renderS3(){
   $('labOrd').textContent=srt?`依費用${srt==='asc'?'低到高排，有區間的看最低價':'高到低排，有區間的看最高價'}；沒有公開總價的排在最後。部分只含規費，檢測和稽核另計`:food?'食品相關認證排在最前面，綠色標章其次；各區依適合程度、申請門檻和費用綜合排序':'綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序';$('ltype').innerHTML=[['all','全部'],...(food?['F','R','E','S','G']:Object.keys(LT)).filter(k=>AL.some(l=>l.t===k)).map(k=>[k,LT[k][0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   ltFix();ltWatch();
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
-  const subLine=l=>{const B=subsFor(l).filter(x=>x.labs!=='*'),o=B.filter(x=>!/截止/.test(x.st));if(!B.length)return '<p class="subl mute">補助：沒有專屬補助</p>';if(!o.length)return '<p class="subl mute">補助：今年已截止</p>';const x=o.find(x=>x.rate)||o[0];return `<p class="subl">${x.rate&&l.cost?`<b>補助後約</b> ${ntR(l.cost,1-x.rate)}`:`<b>補助：</b>${/不發現金/.test(x.amt(l))?'免費輔導，不發現金':esc(x.amt(l).replace(/[（；].*/,''))}`}</p>`};
+  const subLine=l=>{const B=subsFor(l).filter(x=>x.labs!=='*'),o=B.filter(x=>!/截止/.test(x.st));if(!B.length)return '';if(!o.length)return '<p class="subl mute">補助：今年已截止</p>';const x=o.find(x=>x.rate)||o[0];return `<p class="subl">${x.rate&&l.cost?`<b>補助後約</b> ${ntR(l.cost,1-x.rate)}`:`<b>補助：</b>${/不發現金/.test(x.amt(l))?'免費輔導，不發現金':esc(x.amt(l).replace(/[（；].*/,''))}`}</p>`};
   const nf=x=>x.toLocaleString(),mo=x=>x<10?String(Math.round(x*10)/10):nf(Math.round(x));
   /* 沒有公開價格、免費，或第 1 步還沒填好時不算回本 */
   const payTxt=cost=>{const n=payN(cost,u);if(!uOk||!n||!cost[1])return null;
     const rng=cost[0]&&n[0]!==n[1],lo=n[0]/q,hi=n[1]/q;
     const mt=!(q>0)?'':hi<1?'，不到 1 個月的銷量':rng&&lo>=1?`，約 ${mo(lo)}–${mo(hi)} 個月的銷量`:rng?`，最多約 ${mo(hi)} 個月的銷量`:`，約 ${mo(hi)} 個月的銷量`;
     return `${cost[0]?'要多賣約':'最多要多賣約'} ${rng?`${nf(n[0])}–${nf(n[1])}`:nf(n[1])} 件${mt}`};
-  const payLine=l=>{if(!l.cost||!l.cost[1])return '';const t=payTxt(l.cost);return `<p class="subl pay${t?'':' neg'}"><b>回本${l.part?'（只算上面的公開費用）':''}：</b>${t||(uOk?'目前每件不賺錢，先回第 1 步調整售價或成本':'第 1 步填好售價和成本就會算')}</p>`};
+  const payLine=l=>{if(!l.cost||!l.cost[1])return '';const t=payTxt(l.cost);return `<p class="subl pay${t?'':' neg'}"><b>回本${l.part?'（只算公開費用）':''}：</b>${t||(uOk?'目前每件不賺錢，先回第 1 步調整售價或成本':'第 1 步填好售價和成本就會算')}</p>`};
   const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span>${top.includes(l.id)?'<span class="pill p-grn">最推薦</span>':''}</div>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="lk one"><div><small>${quoteOf(l)!=null?'你填的報價':feeOf(l).b}</small><b>${costTxt(l)}</b>${costSub(l)&&quoteOf(l)==null?`<small>${costSub(l)}</small>`:''}</div></div>${payLine(l)}${subLine(l)}<button class="${l.id===S.label?'pri':''}" data-lab="${l.id}">${l.id===S.label?'✓ 已選這個':'選這個，看怎麼申請'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
   const top=(food?F:G).filter(l=>l.f>=2).slice(0,3).map(l=>l.id);
   /* 看「全部」時分區：綠色標章在前，其他認證在後；食品最前面多一區食品相關認證。選了某個類別就只列那一類 */
-  const grp=(h,sub,A,empty)=>`<div class="lgrp"><h4>${h}（${A.length}）</h4><span class="small mute">${sub}</span></div>${A.length?A.map(card).join(''):`<p class="mute lgrp-e">${empty}</p>`}`;
-  $('labels').innerHTML=srt&&L.length?labSorted(L,srt).map(card).join(''):!LT[S.ltype]&&AL.length?(food?grp('食品相關認證','食品安全、有機、清真等，食品建議先看這一區',F,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的食品認證，可以先看下面的綠色標章。`):'')+grp('綠色標章',food?'環保相關的標章和認證':'環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證',food?'品質管理和社會責任等':'食品安全、品質、宗教飲食和社會責任等',O,''):''):L.map(card).join('')||none;$('labN').textContent=AL.length;
+  /* 每一區先列前幾個（已選的一定列出來），其他收在「再看 N 個」裡 */
+  const cut=(A,n,k,w)=>{const v=A.filter((l,i)=>i<n||l.id===S.label),h=A.filter((l,i)=>!(i<n||l.id===S.label));return v.map(card).join('')+(h.length?fold('lm-'+k,`再看 ${h.length} 個${w}`,`<div class="labels">${h.map(card).join('')}</div>`,'fold lmore'):'')};
+  const grp=(h,sub,A,empty)=>`<div class="lgrp"><h4>${h}（${A.length}）</h4><span class="small mute">${sub}</span></div>${A.length?cut(A,3,h,h):`<p class="mute lgrp-e">${empty}</p>`}`;
+  $('labels').innerHTML=srt&&L.length?cut(labSorted(L,srt),6,'srt','標章'):!LT[S.ltype]&&AL.length?(food?grp('食品相關認證','食品安全、有機、清真等，食品建議先看這一區',F,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的食品認證，可以先看下面的綠色標章。`):'')+grp('綠色標章',food?'環保相關的標章和認證':'環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證',food?'品質管理和社會責任等':'食品安全、品質、宗教飲食和社會責任等',O,''):''):cut(L,6,'lt'+S.ltype,'標章')||none;$('labN').textContent=AL.length;
   const l=L.find(x=>x.id===S.label);
   $('labBack').hidden=!l;$('labPick').textContent=l?`已選：${l.name}`:'';
   if(!l){$('labDetail').innerHTML='';return}
@@ -2165,13 +2179,12 @@ function renderS4(){
   copySumUpd();
   $('boxW').hidden=!TWM();$('boxSel').value=S.box||60;
   $('shipHow').innerHTML=!M.length?'':`<b>為什麼重量變多，運費有時不變？</b>${TWM()?'國內寄送不是一公克一公克算：7-11 交貨便 10 公斤以內依商品價值收費，郵局國內包裹每 5 公斤一級，黑貓依箱子大小收費。':S.cty==='CN'?'郵局的運費是一級一級算的：兩岸 e 小包和快捷都是每 500 公克一級，同一級裡的重量是同一個價錢。':`郵局的運費是一級一級算的：e 小包每 100 公克一級，快捷和航空包裹每 500 公克一級${SEAP[S.cty]?'，水陸包裹每 1 公斤一級':''}，同一級裡的重量是同一個價錢。${SEAP[S.cty]?'水陸包裹走海運，最便宜但要等最久，網購的客人通常等不了，所以毛利試算預設用空運最便宜的寄法。':''}`}`;
-  $('shipTax').innerHTML=TWM()?'':taxTxt(p,S.cty)+'<br>包裹體積大時，快捷和包裹改用「長×寬×高（公分）÷6,000」公斤計費，運費會更高。';
+  $('shipTax').innerHTML=TWM()?'':taxTxt(p,S.cty)+'<br>包裹體積大時，快捷和包裹改用「長×寬×高（公分）÷6,000」公斤計費，運費會更高。'+(M.some(m=>m.co2!=null)?`<br>空運碳排＝重量 × 桃園到${S.cty==='EU'?'法蘭克福':'洛杉磯'}機場的直線距離 ${AIRKM[S.cty].toLocaleString()} 公里 × 英國政府公布的長程航空貨運係數，不含兩端的陸運。${srcA('co2','air')}`:'');
   $('ships').innerHTML=!M.length?`<div class="empty" style="grid-column:1/-1">${p.wOk?'這個重量超過郵局和宅配的上限，請向物流商詢價，再把每件運費填到第 1 步。':'回第 1 步填「重量」，這裡就會用公開資費算出每種寄法。'}<br><button type="button" class="pri" data-go="1" style="margin-top:10px">回第 1 步</button></div>`:M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
   <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
-  <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship).toLocaleString()}</b></div>${TWM()?'':`<div class="kv"><span>關稅＋進口稅（每件）</span><b>${p.hasPrice?'NT$'+Math.round(m.tax).toLocaleString():'填售價就會算'}</b></div>`}
-  <div class="kv"><span>${qN(p).toLocaleString()} 件合計</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b style="text-align:right">${m.t}</b></div>${m.co2==null?'':`<div class="kv"><span>空運碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div>`}
+  <p class="shl">${TWM()?'':!p.hasPrice?'關稅和進口稅：填售價就會算<br>':`運費 NT$${Math.round(m.ship).toLocaleString()}＋關稅和進口稅 NT$${Math.round(m.tax).toLocaleString()}<br>`}${qN(p).toLocaleString()} 件合計 <b>${nt(m.total)}</b><br>要寄多久：${m.t}${m.co2==null?'':`<br>空運碳排每件 ${m.co2.toFixed(2)} kg CO₂e`}</p>
   ${m.src?`<p class="small" style="margin:8px 0 0">${srcA(...m.src)}</p>`:''}
-  ${(p.tags.includes('易燃')||p.tags.includes('電池'))&&['epac','ems','airp','cn-epac','cn-ems'].includes(m.id)?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問郵局。</p>`:''}</div>`).join('')+(M.some(m=>m.co2!=null)?`<p class="small mute" style="grid-column:1/-1;margin:0">空運碳排＝重量 × 桃園到${S.cty==='EU'?'法蘭克福':'洛杉磯'}機場的直線距離 ${AIRKM[S.cty].toLocaleString()} 公里 × 英國政府公布的長程航空貨運係數，不含兩端的陸運。${srcA('co2','air')}</p>`:'')+(S.cty==='US'?`<p class="small mute" style="grid-column:1/-1;margin:0">寄美國時，郵局還會收代辦報關費，金額請洽郵局。${srcA('ship','us-duty')}</p>`:'');
+  ${(p.tags.includes('易燃')||p.tags.includes('電池'))&&['epac','ems','airp','cn-epac','cn-ems'].includes(m.id)?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問郵局。</p>`:''}</div>`).join('')+(S.cty==='US'?`<p class="small mute" style="grid-column:1/-1;margin:0">寄美國時，郵局還會收代辦報關費，金額請洽郵局。${srcA('ship','us-duty')}</p>`:'');
 }
 function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?(hasPH((c.t||'')+(c.b||''))?'還有【】要補':'已有文案'):'還沒寫'}
 const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t)||(t==='食品接觸'&&p.cat==='文創商品'&&/杯|碗|盤|碟|壺|筷|餐具|茶具|酒器/.test((p.name||'').replace(/杯墊|杯套/g,'')));
@@ -2319,8 +2332,9 @@ function renderPrice(){
   $('priceSum').classList.remove('bad');$('priceSum').textContent=`${CTY[c]}至少 ${locFmt(best.loc,c)}${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}`;
   $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}${p.price?`，是第 1 步售價（NT$${Math.round(p.price).toLocaleString()}）的 ${(best.mp/p.price).toFixed(1)} 倍`:''}。</p>
   <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th>${c==='TW'?'':`<th>${FX[c][1]}</th>`}</tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td>${c==='TW'?'':`<td>${r.mp?locFmt(r.loc,c):'—'}</td>`}</tr>`).join('')}</table></div>
-  <p class="small mute">每件總成本＝生產成本 NT$${Math.round(mkc(p))}${p.lab||p.dieU?'（含工錢和開模攤提）':''}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內運費'+(twTax(p).r?'＋營業稅（用最低售價計算）':''):'國際運費和稅（稅用最低售價計算）'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%）。${p.miss.some(k=>['pack','ad','ret','duty'].includes(k))?`還沒算進去：${p.miss.filter(k=>['pack','ad','ret','duty'].includes(k)).map(k=>MISSN[k]).join('、')}，補上後最低售價會更高。`:''}</p>
-  <p class="small mute">平台抽成用 ${PLAT[c].n} 的${p.cat}類費率 ${platFee(p.cat,c)}%（${PLAT[c].b}）：${PLAT[c].note}。<a class="src" href="${PLAT[c].u}" target="_blank" rel="noopener">來源 ↗</a> ${vtag('platform',c)}</p>`;
+  ${p.miss.some(k=>['pack','ad','ret','duty'].includes(k))?`<p class="small" style="margin:8px 0 0"><b class="dn">還沒算進去</b>：${p.miss.filter(k=>['pack','ad','ret','duty'].includes(k)).map(k=>MISSN[k]).join('、')}，補上後最低售價會更高。</p>`:''}
+  ${fold('price-how','怎麼算的？',`<p class="small mute">每件總成本＝生產成本 NT$${Math.round(mkc(p))}${p.lab||p.dieU?'（含工錢和開模攤提）':''}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內運費'+(twTax(p).r?'＋營業稅（用最低售價計算）':''):'國際運費和稅（稅用最低售價計算）'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%）。</p>
+  <p class="small mute">平台抽成用 ${PLAT[c].n} 的${p.cat}類費率 ${platFee(p.cat,c)}%（${PLAT[c].b}）：${PLAT[c].note}。<a class="src" href="${PLAT[c].u}" target="_blank" rel="noopener">來源 ↗</a> ${vtag('platform',c)}</p>`)}`;
 }
 function syncTm(){document.querySelectorAll('.tmV').forEach(x=>x.textContent=`（${S.tm}%）`);for(const id of['tm1','tm4'])if($(id))$(id).value=S.tm}
 for(const id of['tm1','tm4'])$(id).addEventListener('input',()=>{S.tm=+$(id).value;syncTm();save();if(S.step===2)renderProfit();else renderPrice()});
@@ -2421,7 +2435,7 @@ function renderTodo(){
   const p=curP(),c=S.cty,items=todoItems(p,c),s=todoSum(items);let g='';
   $('todoHead').textContent=`已完成 ${s.done} / ${s.n} 項`;
   $('todo').innerHTML=`<div class="meter" role="progressbar" aria-label="待辦完成進度" aria-valuemin="0" aria-valuemax="${s.n}" aria-valuenow="${s.done}"><i style="width:${s.n?s.done/s.n*100:0}%"></i></div>`+
-  items.map(it=>{const d=isDone(it),head=it.g!==g?`<div class="tg">${esc(it.g)}</div>`:'';g=it.g;return head+`<label class="todo ${d?'done':''}"><input type="checkbox" data-td="${it.s}" data-k="${esc(it.k)}" ${d?'checked':''} ${it.auto?'disabled':''}><span><span class="tt">${it.lv?`<span class="dot d-${it.lv}" style="display:inline-block;width:10px;height:10px;margin:0 6px 1px 0;vertical-align:middle"></span>`:''}${esc(it.t)}</span>${it.d?`<br><span class="small mute">${esc(it.d)}</span>`:''}${it.url?` <a class="src" href="${it.url}" target="_blank" rel="noopener">來源 ↗</a>`:''}</span></label>`}).join('');
+  items.map(it=>{const d=isDone(it),head=it.g!==g?`<div class="tg">${esc(it.g)}</div>`:'';g=it.g;return head+`<label class="todo ${d?'done':''}"><input type="checkbox" data-td="${it.s}" data-k="${esc(it.k)}" ${d?'checked':''} ${it.auto?'disabled':''}><span><span class="tt">${it.lv?`<span class="dot d-${it.lv}" style="display:inline-block;width:10px;height:10px;margin:0 6px 1px 0;vertical-align:middle"></span>`:''}${esc(it.t)}</span>${it.d?`<span class="small mute tdd">${esc(it.d)}</span>`:''}</span></label>`}).join('');
 }
 $('todo').addEventListener('change',e=>{const t=e.target.closest('[data-td]');if(!t)return;const m={ok:'ok',docs:'docs',todo:'todo'}[t.dataset.td];S[m]=S[m]||{};S[m][t.dataset.k]=t.checked;save();renderTodo()});
 document.addEventListener('change',e=>{const t=e.target.closest('[data-doc]');if(!t)return;S.docs=S.docs||{};S.docs[t.dataset.doc]=t.checked;save()});
